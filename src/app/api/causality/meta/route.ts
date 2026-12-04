@@ -1,4 +1,4 @@
-import { notBuiltYet } from "@/lib/not-built-yet";
+//import { notBuiltYet } from "@/lib/not-built-yet";
 
 /**
  * ── TODO: Lane 4 — Challenge 4, "Causality Audit Service" ────────────────
@@ -7,6 +7,16 @@ import { notBuiltYet } from "@/lib/not-built-yet";
  * (the exact JSON to send and receive).
  * Until then it returns 501 so probes honestly fail.
  */
+//export async function GET() {
+//  return notBuiltYet(4, "Causality Audit Service");
+//}
+
+import { NextResponse } from "next/server";
+
 export async function GET() {
-  return notBuiltYet(4, "Causality Audit Service");
+  return NextResponse.json({
+    service: "causality", // which decision service is answering
+    specVersion: "1", // which version of the probe format it speaks
+    studentToken: process.env.SITE_TOKEN, // proves this service is yours
+  });
 }
